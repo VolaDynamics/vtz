@@ -198,6 +198,16 @@ In order to build VTZ without internet, disable `VTZ_REFRESH_TZDATA`.")
     )
 endif()
 
+# Prefer the packaged unordered_dense dependency. The bundled headers below
+# are only a fallback for standalone development builds.
+if(VTZ_ONLY)
+    # Package builds declare unordered-dense as a dependency, so don't
+    # silently compile the bundled copy in this configuration.
+    find_package(unordered_dense CONFIG REQUIRED)
+else()
+    find_package(unordered_dense CONFIG QUIET)
+endif()
+
 file(GLOB_RECURSE src include/api/*.cpp include/impl/*.cpp)
 add_library(vtz_objects OBJECT ${src})
 target_include_directories(

@@ -29,7 +29,11 @@ struct ankerl::unordered_dense::hash<vtz::zone_abbr> {
         -> uint64_t {
         static_assert(
             std::has_unique_object_representations_v<vtz::zone_abbr> );
+#if ANKERL_UNORDERED_DENSE_VERSION_MAJOR >= 5
+        return detail::hash_bytes( &x, sizeof( x ) );
+#else
         return detail::wyhash::hash( &x, sizeof( x ) );
+#endif
     }
 };
 

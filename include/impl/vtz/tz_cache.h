@@ -317,7 +317,8 @@ namespace vtz {
         , rule_cache()
         , data()
         , zoneinfo_dir( std::move( zoneinfo_dir ) ) {
-            data.links = link_map( known_links.begin(), known_links.end() );
+            for( auto const& link : known_links )
+                data.links.try_emplace( link.alias, link.canonical );
         }
 
 
